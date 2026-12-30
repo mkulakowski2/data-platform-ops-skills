@@ -1,0 +1,8 @@
+{
+  "name": "data-platform-ops",
+  "version": "0.1.0",
+  "description": "Skills for running data platforms on Postgres, Iceberg, Snowflake and ClickHouse: incident triage, postmortems, Iceberg decisions, migration plans and health reviews.",
+  "author": { "name": "Marcin Kulakowski" },
+  "license": "MIT",
+  "keywords": ["data-engineering", "snowflake", "clickhouse", "iceberg", "postgres", "cdc"]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "data-platform-ops-skills",
+  "description": "Skills for running data platforms on Postgres, Iceberg, Snowflake and ClickHouse.",
+  "owner": { "name": "Marcin Kulakowski" },
+  "plugins": [
+    {
+      "name": "data-platform-ops",
+      "source": "./",
+      "description": "Incident triage, postmortems, Iceberg decisions, migration plans and health reviews."
+    }
+  ]
+}

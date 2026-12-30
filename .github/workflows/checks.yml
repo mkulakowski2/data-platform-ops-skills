@@ -1,0 +1,58 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: python3 checks/check.py
+  clickhouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      clickhouse:
+        image: clickhouse/clickhouse-server:26.8
+        env:
+          CLICKHOUSE_USER: lab
+          CLICKHOUSE_PASSWORD: lab
+        ports: ['8123:8123']
+        options: >-
+          --ulimit nofile=262144:262144
+          --health-cmd "wget -qO- http://127.0.0.1:8123/ping"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      CH_URL: http://127.0.0.1:8123
+      CH_USER: lab
+      CH_PASSWORD: lab
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: python3 checks/clickhouse.py
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        version: ['13', '18']
+    services:
+      postgres:
+        image: postgres:${{ matrix.version }}
+        env:
+          POSTGRES_PASSWORD: lab
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGPASSWORD: lab
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Run every Postgres query
+        shell: bash
+        run: |
+          for file in skills/pipeline-incident-triage/references/postgres.sql skills/postgres-to-iceberg-plan/references/source-readiness.sql; do
+            sed 's/{schema}/public/g' "$file" | psql -v ON_ERROR_STOP=1
+          done
