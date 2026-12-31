@@ -42,7 +42,7 @@ The skills are instructions, not a security boundary. If you give an agent datab
 | ClickHouse queries find planted problems on a real server | Checked by `checks/clickhouse.py`, on ClickHouse 26.8 |
 | Answers to six realistic cases | Passed 6 of 6 with the skills, 3 of 6 without. See [evals](evals/README.md) for the limits of this |
 | Snowflake queries on a real account | **Not tested** |
-| Postgres queries on a real server | **Not tested yet.** The CI workflow is set up to run them |
+| Postgres queries run on a real server | All run without errors on Postgres 13 and 18, in the CI workflow. The database is nearly empty, so this does not show that they find problems |
 
 ```bash
 python3 checks/check.py
